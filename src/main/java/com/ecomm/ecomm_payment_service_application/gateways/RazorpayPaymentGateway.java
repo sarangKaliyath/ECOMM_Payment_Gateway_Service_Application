@@ -23,13 +23,13 @@ public class RazorpayPaymentGateway implements IPaymentGateway {
             paymentLinkRequest.put("accept_partial", true);
             paymentLinkRequest.put("first_min_partial_amount", 100);
 
-            paymentLinkRequest.put("expire_by", Instant.now().plusSeconds(15 * 60).getEpochSecond());
+            paymentLinkRequest.put("expire_by", Instant.now().plusSeconds(30 * 60).getEpochSecond());
 
             paymentLinkRequest.put("reference_id", orderId);
             paymentLinkRequest.put("description", "Payment for policy no #23456");
             JSONObject customer = new JSONObject();
-            customer.put("name", phoneNumber);
-            customer.put("contact", name);
+            customer.put("name", name);
+            customer.put("contact", phoneNumber);
             customer.put("email", email);
             paymentLinkRequest.put("customer", customer);
             JSONObject notify = new JSONObject();
