@@ -5,6 +5,7 @@ import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -14,6 +15,9 @@ public class RazorpayPaymentGateway implements IPaymentGateway {
 
     @Autowired
     private RazorpayClient razorpayClient;
+
+    @Value("${app.payment.callback-url}")
+    private String callbackUrl;
 
     public String getPaymentGatewayUrl(Long amount, String orderId, String name, String email, String phoneNumber) {
         try {
@@ -40,7 +44,7 @@ public class RazorpayPaymentGateway implements IPaymentGateway {
             JSONObject notes = new JSONObject();
             notes.put("policy_name", "Life Insurance Policy");
             paymentLinkRequest.put("notes", notes);
-            paymentLinkRequest.put("callback_url", "https://example-callback-url.com/");
+            paymentLinkRequest.put("callback_url", callbackUrl);
             paymentLinkRequest.put("callback_method", "get");
 
             PaymentLink payment = razorpayClient.paymentLink.create(paymentLinkRequest);
