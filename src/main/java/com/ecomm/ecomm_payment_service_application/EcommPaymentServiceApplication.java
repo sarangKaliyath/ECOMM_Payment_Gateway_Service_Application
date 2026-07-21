@@ -3,8 +3,10 @@ package com.ecomm.ecomm_payment_service_application;
 import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
+@EnableFeignClients
 public class EcommPaymentServiceApplication {
 
     public static void main(String[] args) {
